@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Video</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    h2 {
+      margin: 20px 0;
+      color: #333;
+    }
+    .video-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 20px;
+    }
+    iframe {
+      flex: 1 1 45%;
+      height: 315px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    button {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+    button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Your Enrolled Course Videos</header>
+  
+  <div id="videos" class="video-container"></div>
+  <p id="noVideos" style="display:none;">You have not enrolled in any courses yet.</p>
+  
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    const courseVideos = {
+      "JavaScript Basics": "https://www.youtube.com/embed/PlbupGCBV6w?si=p1a2kqq7wbC_j31m",
+      "UI/UX Design": "https://www.youtube.com/embed/x3dQsMkJgDg?si=mD_XjB0WK3jcZoNR",
+      "Python for Beginners": "https://www.youtube.com/embed/hEgO047GxaQ?si=jneWI_nnAQhLfX7N",
+      "Adobe Photoshop Masterclass": "https://www.youtube.com/embed/4Cl9kw9K-kk?si=w-YILj0AB2ZVT3-i",
+      "Data Structures in C++": "https://www.youtube.com/embed/7IsnvxL7dto?si=UST8MnUuKZafx9pA",
+      "Graphic Design Basics": "https://www.youtube.com/embed/LwZMylwTP78?si=4y8LQzP3Iklcslyn"
+    };
+
+    const enrolledCourses = JSON.parse(localStorage.getItem("enrolledCourses")) || [];
+    const videosDiv = document.getElementById("videos");
+    const noVideosMsg = document.getElementById("noVideos");
+
+    if (enrolledCourses.length === 0) {
+      noVideosMsg.style.display = "block";
+    } else {
+      enrolledCourses.forEach(course => {
+        if (courseVideos[course]) {
+          const iframe = document.createElement("iframe");
+          iframe.src = courseVideos[course];
+          iframe.width = "560";
+          iframe.height = "315";
+          iframe.title = course;
+          iframe.frameBorder = "0";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+          videosDiv.appendChild(iframe);
+        }
+      });
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

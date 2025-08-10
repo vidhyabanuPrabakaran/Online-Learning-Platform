@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LearnX - Online Learning Platform</title>
+    
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121212; color: #f0f0f0; }
+
+    .navbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; background: #333; color: #fff;
+      padding: 10px 20px; position: sticky; top: 0; z-index: 999;
+    }
+    .navbar input, .navbar select { padding: 5px; margin: 5px; }
+    .navbar .logo { font-weight: bold; font-size: 20px; }
+    .nav-links a { color: white; margin: 0 10px; text-decoration: none; position: relative; }
+    .cart-badge {
+      background: red; color: white; border-radius: 50%; padding: 2px 6px;
+      font-size: 12px; position: absolute; top: -8px; right: -10px;
+    }
+
+    .course-container { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; justify-content: center; }
+    .course-card {
+      border: 1px solid #ccc; padding: 15px; width: 300px; border-radius: 8px; background-color: white;
+    }
+    .dark-mode .course-card { background-color: #1e1e1e; border-color: #444; }
+    .course-card img { width: 100%; height: auto; border-radius: 4px; }
+    .rating { font-size: 18px; color: gold; }
+    .progress-bar { background: #eee; height: 8px; border-radius: 4px; margin-top: 10px; }
+    .progress { background: green; height: 8px; width: 0%; border-radius: 4px; transition: width 0.3s; }
+
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; align-items: flex-start; }
+      .course-container { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">LearnX</div>
+    <input type="text" id="searchInput" placeholder="Search courses...">
+    
+    <!-- Filters -->
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="tech">Tech</option>
+      <option value="design">Design</option>
+    </select>
+    <select id="priceFilter">
+      <option value="all">All Prices</option>
+      <option value="free">Free</option>
+      <option value="paid">Paid</option>
+    </select>
+    <select id="levelFilter">
+      <option value="all">All Levels</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+
+    <div class="nav-links">
+      <a id="loginLink" href="login.html">Login</a>
+      <a id="registerLink" href="register.html">Register</a>
+      <a href="cart.html" style="position:relative;">
+        Cart <span id="cartCount" class="cart-badge">0</span>
+      </a>
+      <button onclick="toggleDarkMode()">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Courses -->
+  <div class="course-container" id="courseContainer">
+    <div class="course-card" data-category="tech" data-price="free" data-level="beginner">
+      <img src="Images/js-basic.jpeg" alt="Course Image">
+      <h3>JavaScript Basics</h3>
+      <p>By John Doe</p>
+      <p>$0.00</p>
+      <div class="rating">⭐⭐⭐⭐☆</div>
+      <div class="progress-bar"><div class="progress" style="width: 40%;"></div></div>
+      <br>
+      <button style="background-color:green;color:white;border-radius:5px;border:1px solid black" onclick="enroll('JavaScript Basics')">Enroll Now</button>
+    </div>
+
+    <div class="course-card" data-category="design" data-price="paid" data-level="advanced">
+      <img src="Images/ui-ux des.jpeg" alt="Course Image">
+      <h3>UI/UX Design</h3>
+      <p>By Jane Smith</p>
+      <p>$29.99</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+      <br>
+      <button style="background-color:green;color:white;border-radius:5px;border:1px solid black" onclick="enroll('UI/UX Design')">Enroll Now</button>
+    </div>
+
+    <div class="course-card" data-category="tech" data-price="free" data-level="beginner">
+      <img src="Images/python.jpeg" alt="Course Image">
+      <h3>Python for Beginners</h3>
+      <p>By Alice Brown</p>
+      <p>$0.00</p>
+      <div class="rating">⭐⭐⭐⭐☆</div>
+      <div class="progress-bar"><div class="progress" style="width: 30%;"></div></div>
+      <br>
+      <button style="background-color:green;color:white;border-radius:5px;border:1px solid black" onclick="enroll('Python for Beginners')">Enroll Now</button>
+    </div>
+
+    <div class="course-card" data-category="design" data-price="paid" data-level="intermediate">
+      <img src="Images/photoshop.jpeg" alt="Course Image">
+      <h3>Adobe Photoshop Masterclass</h3>
+      <p>By Mark Lee</p>
+      <p>$19.99</p>
+      <div class="rating">⭐⭐⭐☆☆</div>
+      <div class="progress-bar"><div class="progress" style="width: 60%;"></div></div>
+      <br>
+      <button style="background-color:green;color:white;border-radius:5px;border:1px solid black" onclick="enroll('Adobe Photoshop Masterclass')">Enroll Now</button>
+    </div>
+
+    <div class="course-card" data-category="tech" data-price="paid" data-level="advanced">
+      <img src="Images/datastructure.png" alt="Course Image">
+      <h3>Data Structures in C++</h3>
+      <p>By Sarah Connor</p>
+      <p>$14.99</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+      <br>
+      <button style="background-color:green;color:white;border-radius:5px;border:1px solid black" onclick="enroll('Data Structures in C++')">Enroll Now</button>
+    </div>
+
+    <div class="course-card" data-category="design" data-price="free" data-level="beginner">
+      <img src="Images/graph.jpeg" alt="Course Image">
+      <h3>Graphic Design Basics</h3>
+      <p>By Emily Stone</p>
+      <p>$0.00</p>
+      <div class="rating">⭐⭐⭐☆☆</div>
+      <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+      <br>
+      <button style="background-color:green;color:white;border-radius:5px;border:1px solid black" onclick="enroll('Graphic Design Basics')">Enroll Now</button>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // Login check
+    function isLoggedIn() {
+      return localStorage.getItem("loggedInUser") !== null;
+    }
+
+    // Show/Hide login/register if already logged in
+    function updateAuthLinks() {
+  if (isLoggedIn()) {
+    document.getElementById("loginLink").style.display = "none";
+    document.getElementById("registerLink").style.display = "none";
+  }
+}
+
+    // Enroll button click
+    
+  function enroll(courseTitle) {
+    if (!isLoggedIn()) {
+      alert("Please register or login first!");
+      window.location.href = "register.html";
+      return;
+    }
+     let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    cartItems.push(courseTitle);
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+
+   
+    alert(`${courseTitle} added to cart!`);
+    window.location.href = "cart.html";
+  }
+
+      function updateCartCount() {
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    document.getElementById("cartCount").innerText = cartItems.length;
+  }
+
+
+    // Filters
+    const filters = ['categoryFilter', 'priceFilter', 'levelFilter'];
+    filters.forEach(id => {
+      document.getElementById(id).addEventListener('change', applyFilters);
+    });
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+    function applyFilters() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const price = document.getElementById('priceFilter').value;
+      const level = document.getElementById('levelFilter').value;
+
+      document.querySelectorAll('.course-card').forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        const matchSearch = title.includes(searchTerm);
+        const matchCategory = category === 'all' || card.dataset.category === category;
+        const matchPrice = price === 'all' || card.dataset.price === price;
+        const matchLevel = level === 'all' || card.dataset.level === level;
+
+        card.style.display = (matchSearch && matchCategory && matchPrice && matchLevel) ? 'block' : 'none';
+      });
+    }
+
+    
+
+    // On load
+    updateCartCount();
+    updateAuthLinks();
+  </script>
+</body>
+</html>
